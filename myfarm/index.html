@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Farm</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: sans-serif;
+        }
+
+        .farm-container {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        /* The Pasture Container */
+        .pasture {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(#a1db58, #7ec850);
+            border: 8px solid #5c4033; /* Wooden fence border */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Base Animal Styling */
+        .animal-wrapper {
+            position: absolute;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            /* SLOWER TRAVEL SPEED: Changed from 4s to 7s for natural movement */
+            transition: left 7s ease-in-out, top 7s ease-in-out; 
+            z-index: 10;
+        }
+
+        .animal-body {
+            font-size: 3.5rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Differentiating Sizes */
+        .cow .animal-body { font-size: 3.8rem; }
+        .calf .animal-body { font-size: 2.2rem; }
+
+        /* Slower, gentler walking wobble */
+        @keyframes walk-wobble {
+            0% { transform: rotate(-4deg) translateY(0); }
+            50% { transform: rotate(4deg) translateY(-2px); }
+            100% { transform: rotate(-4deg) translateY(0); }
+        }
+
+        /* Only animates when actively moving */
+        .is-walking .animal-body {
+            animation: walk-wobble 0.6s infinite linear;
+        }
+
+        /* Direction Facing */
+        .facing-left { transform: scaleX(1); }
+        .facing-right { transform: scaleX(-1); }
+
+        /* Labels: Hidden by default, absolute positioned above the animal */
+        .label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        /* Show label only on hover */
+        .animal-wrapper:hover {
+            z-index: 99; /* Bring hovered animal to front */
+        }
+        .animal-wrapper:hover .label {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="farm-container">
+        <h1>Welcome to the Meadow</h1>
+        <div class="pasture" id="pasture">
+            </div>
+    </div>
+
+    <script>
+        const pasture = document.getElementById('pasture');
+        const travelSpeed = 7000; // 7 seconds transit time (matches CSS)
+
+        // The Family Setup
+        const herdData = [
+            // Mothers/Independent Cows
+            { id: 'cow1', type: 'cow', emoji: '🐄', name: '1st Mother Cow', motherId: null },
+            { id: 'cow2', type: 'cow', emoji: '🐄', name: '2nd Mother Cow', motherId: null },
+            { id: 'cow3', type: 'cow', emoji: '🐄', name: '3rd Mother Cow', motherId: null },
+            { id: 'cow4', type: 'cow', emoji: '🐄', name: '4th Cow (No Child)', motherId: null },
+            
+            // Children linked directly to their mother's IDs
+            { id: 'mcalf1', type: 'calf', emoji: '🐂', name: 'Male Calf (1st Cow\'s)', motherId: 'cow1' },
+            { id: 'fcalf1', type: 'calf', emoji: '🐄', name: 'Female Calf (2nd Cow\'s)', motherId: 'cow2' },
+            { id: 'fcalf2', type: 'calf', emoji: '🐄', name: 'Female Calf (3rd Cow\'s)', motherId: 'cow3' }
+        ];
+
+        const animalElements = {};
+
+        // 1. Create and spawn animals
+        herdData.forEach((data) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = `animal-wrapper ${data.type}`;
+            wrapper.id = data.id;
+
+            const body = document.createElement('span');
+            body.className = 'animal-body';
+            body.innerText = data.emoji;
+
+            const label = document.createElement('span');
+            label.className = 'label';
+            label.innerText = data.name;
+
+            wrapper.appendChild(body);
+            wrapper.appendChild(label);
+            pasture.appendChild(wrapper);
+
+            // Save reference for tracking
+            animalElements[data.id] = wrapper;
+
+            // Initial positions (Mothers scatter, calves spawn near mothers)
+            let startX, startY;
+            if (!data.motherId) {
+                startX = Math.random() * (pasture.clientWidth - 80);
+                startY = Math.random() * (pasture.clientHeight - 80);
+            } else {
+                const mom = animalElements[data.motherId];
+                startX = parseFloat(mom.style.left) + (Math.random() * 60 - 30);
+                startY = parseFloat(mom.style.top) + (Math.random() * 60 - 30);
+            }
+
+            wrapper.style.left = `${startX}px`;
+            wrapper.style.top = `${startY}px`;
+        });
+
+        // 2. AI Logic Setup
+        herdData.forEach((data) => {
+            const el = animalElements[data.id];
+
+            if (!data.motherId) {
+                // Mother Cow Logic: Moves completely randomly around pasture
+                function moveMother() {
+                    const maxWidth = pasture.clientWidth - el.clientWidth;
+                    const maxHeight = pasture.clientHeight - el.clientHeight;
+
+                    const currentX = parseFloat(el.style.left);
+                    const targetX = Math.floor(Math.random() * maxWidth);
+                    const targetY = Math.floor(Math.random() * maxHeight);
+
+                    handleWalking(el, currentX, targetX, targetY);
+
+                    // Slower lifestyle: rests 4 to 9 seconds before walking again
+                    const nextWanderDelay = travelSpeed + (Math.random() * 5000 + 4000);
+                    setTimeout(moveMother, nextWanderDelay);
+                }
+                setTimeout(moveMother, Math.random() * 3000); // Stagger startup
+
+            } else {
+                // Calf Logic: Follows its designated mother
+                const momEl = animalElements[data.motherId];
+
+                function moveCalf() {
+                    const currentX = parseFloat(el.style.left);
+                    
+                    // Target coordinates are based strictly around where the mother is going
+                    const momX = parseFloat(momEl.style.left);
+                    const momY = parseFloat(momEl.style.top);
+
+                    // Offset so they stand nearby, not inside the mother (between -50px and +50px away)
+                    const offsetX = (Math.random() * 100 - 50);
+                    const offsetY = (Math.random() * 100 - 50);
+
+                    // Keep within pasture boundaries just in case
+                    let targetX = momX + offsetX;
+                    let targetY = momY + offsetY;
+                    targetX = Math.max(10, Math.min(pasture.clientWidth - 50, targetX));
+                    targetY = Math.max(10, Math.min(pasture.clientHeight - 50, targetY));
+
+                    handleWalking(el, currentX, targetX, targetY);
+
+                    // Calves stick close, so they sync their timing near the mother's cycle
+                    const nextWanderDelay = travelSpeed + (Math.random() * 3000 + 2000);
+                    setTimeout(moveCalf, nextWanderDelay);
+                }
+                // Calves start moving shortly after mothers do
+                setTimeout(moveCalf, Math.random() * 2000 + 2000);
+            }
+        });
+
+        // Helper function to manage visual changes during travel
+        function handleWalking(element, currentX, targetX, targetY) {
+            // Flip animal direction based on movement vector
+            if (targetX < currentX) {
+                element.classList.remove('facing-right');
+                element.classList.add('facing-left');
+            } else {
+                element.classList.remove('facing-left');
+                element.classList.add('facing-right');
+            }
+
+            // Start foot/body wiggle
+            element.classList.add('is-walking');
+            element.style.left = `${targetX}px`;
+            element.style.top = `${targetY}px`;
+
+            // Stop wiggle when travel complete
+            setTimeout(() => {
+                element.classList.remove('is-walking');
+            }, travelSpeed);
+        }
+    </script>
+</body>
+</html>

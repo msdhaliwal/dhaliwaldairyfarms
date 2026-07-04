@@ -381,6 +381,44 @@ footer{
     }
 
 }
+
+.whatsapp-float{
+
+    position:fixed;
+    bottom:25px;
+    right:25px;
+
+    width:60px;
+    height:60px;
+
+    background:#25D366;
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+
+    z-index:1000;
+
+    transition:transform 0.2s ease;
+
+}
+
+.whatsapp-float:hover{
+
+    transform:scale(1.1);
+
+}
+
+.whatsapp-float svg{
+
+    width:34px;
+    height:34px;
+    fill:white;
+
+}
 </style>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -559,6 +597,12 @@ footer{
     © 2026 Dhaliwal Dairy Farms. All Rights Reserved.
 
 </footer>
+
+<a href="https://wa.me/919878211181" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.004 3C9.383 3 4 8.383 4 15.004c0 2.117.553 4.185 1.604 6.008L4 29l8.184-1.576a11.94 11.94 0 0 0 3.82.627h.004C22.625 28.05 28 22.668 28 16.047 28 12.84 26.752 9.824 24.484 7.556 22.217 5.289 19.207 3 16.004 3zm0 22.05h-.003a9.92 9.92 0 0 1-3.51-.64l-.252-.096-4.856.935.99-4.74-.164-.264a9.93 9.93 0 0 1-1.526-5.24c0-5.496 4.474-9.966 9.974-9.966 2.663 0 5.166 1.037 7.049 2.921a9.906 9.906 0 0 1 2.917 7.05c0 5.497-4.474 9.966-9.97 9.966zm5.468-7.463c-.3-.15-1.772-.874-2.047-.974-.274-.1-.474-.15-.673.15-.2.3-.774.973-.949 1.173-.174.2-.35.225-.649.075-.3-.15-1.264-.466-2.408-1.486-.89-.794-1.491-1.774-1.666-2.074-.174-.3-.018-.462.132-.611.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.099-.2.05-.375-.026-.525-.074-.15-.672-1.622-.922-2.221-.242-.583-.489-.504-.672-.513l-.573-.01c-.2 0-.523.075-.797.375-.274.3-1.047 1.023-1.047 2.495s1.072 2.895 1.222 3.095c.15.2 2.11 3.222 5.112 4.518.714.308 1.271.492 1.706.63.717.228 1.369.196 1.884.119.575-.086 1.771-.724 2.021-1.423.25-.7.25-1.298.175-1.423-.074-.125-.274-.2-.573-.35z"/>
+    </svg>
+</a>
 
 <script>
   const mobileBtn = document.getElementById("mobileBtn");

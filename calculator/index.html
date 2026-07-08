@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dairy Farm Profit & Loss Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --barn-green: #223527;
+    --barn-green-light: #345239;
+    --paper: #F3ECD8;
+    --paper-dark: #E8DFC5;
+    --wheat: #C89B3C;
+    --soil: #5B4033;
+    --milk: #FFFDF8;
+    --ink: #2A2318;
+    --loss-red: #A6423D;
+    --profit-green: #3F6B45;
+    --line: rgba(42,35,24,0.18);
+    --radius: 4px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background: var(--barn-green);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.03), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(255,255,255,0.03), transparent 40%);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    min-height:100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page-header{
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    text-align:center;
+    color: var(--milk);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 10px;
+  }
+
+  .page-header h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .page-header p{
+    font-size: 14px;
+    color: rgba(255,253,248,0.7);
+    margin:0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .layout{
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- LEDGER (inputs) ---------- */
+  .ledger{
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    position: relative;
+    background-image:
+      linear-gradient(var(--paper), var(--paper));
+  }
+
+  .ledger::before{
+    content:"";
+    position:absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 46px;
+    border-right: 2px solid rgba(166,66,61,0.25);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      rgba(42,35,24,0.08) 27px,
+      rgba(42,35,24,0.08) 28px
+    );
+  }
+
+  .ledger-title{
+    font-family:'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px 46px;
+    padding-left: 14px;
+  }
+
+  .ledger-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--soil);
+    margin: 0 0 20px 46px;
+    padding-left: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--wheat);
+    background: var(--barn-green);
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin: 20px 0 14px 46px;
+  }
+
+  .section-label:first-of-type{ margin-top: 0; }
+
+  .field-row{
+    display:grid;
+    grid-template-columns: 1fr 140px;
+    gap: 14px;
+    align-items:center;
+    margin: 0 0 12px 46px;
+    padding-left: 14px;
+  }
+
+  .field-row label{
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .field-row .hint{
+    display:block;
+    font-size: 11px;
+    color: var(--soil);
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  .input-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+
+  .input-wrap .unit{
+    position:absolute;
+    right: 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--soil);
+    pointer-events:none;
+  }
+
+  input[type="number"]{
+    width: 100%;
+    padding: 9px 34px 9px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    background: var(--milk);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  input[type="number"]:focus{
+    outline: none;
+    border-color: var(--wheat);
+    box-shadow: 0 0 0 3px rgba(200,155,60,0.25);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button{
+    opacity: 0.5;
+  }
+
+  .calc-btn{
+    display:block;
+    margin: 26px 46px 4px;
+    margin-left: 60px;
+    width: calc(100% - 60px);
+    padding: 14px 20px;
+    background: var(--barn-green);
+    color: var(--milk);
+    border: none;
+    border-radius: 3px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease, transform .1s ease;
+  }
+
+  .calc-btn:hover{ background: var(--barn-green-light); }
+  .calc-btn:active{ transform: scale(0.99); }
+
+  /* ---------- RECEIPT (results) ---------- */
+  .receipt-wrap{
+    position: sticky;
+    top: 30px;
+  }
+
+  .receipt{
+    background: var(--milk);
+    padding: 30px 26px 20px;
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--ink);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    position: relative;
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 97%,
+      95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%,
+      60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%,
+      25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0% 97%
+    );
+    padding-bottom: 36px;
+  }
+
+  .receipt-head{
+    text-align:center;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .receipt-head .farm-name{
+    font-family:'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 2px;
+  }
+
+  .receipt-head .farm-sub{
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soil);
+  }
+
+  .receipt-line{
+    display:flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 4px 0;
+    gap: 10px;
+  }
+
+  .receipt-line .amt{
+    white-space:nowrap;
+  }
+
+  .receipt-line.neg .amt{ color: var(--loss-red); }
+  .receipt-line.pos .amt{ color: var(--profit-green); }
+
+  .receipt-divider{
+    border: none;
+    border-top: 1px dashed var(--line);
+    margin: 10px 0;
+  }
+
+  .receipt-divider.solid{
+    border-top: 1px solid var(--ink);
+  }
+
+  .receipt-subtotal{
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .receipt-total{
+    display:flex;
+    justify-content: space-between;
+    align-items:baseline;
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+
+  .receipt-total .label{
+    font-family:'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .receipt-total .value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .receipt-total.profit .value{ color: var(--profit-green); }
+  .receipt-total.loss .value{ color: var(--loss-red); }
+
+  .status-tag{
+    text-align:center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    margin-top: 10px;
+    border-radius: 3px;
+  }
+
+  .status-tag.profit{ background: rgba(63,107,69,0.12); color: var(--profit-green); }
+  .status-tag.loss{ background: rgba(166,66,61,0.12); color: var(--loss-red); }
+
+  /* margin gauge */
+  .gauge-row{
+    margin-top: 16px;
+  }
+
+  .gauge-label{
+    display:flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--soil);
+    margin-bottom: 5px;
+  }
+
+  .gauge-track{
+    height: 8px;
+    background: var(--paper-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gauge-fill{
+    height: 100%;
+    border-radius: 4px;
+    background: var(--profit-green);
+    transition: width .4s ease;
+  }
+
+  .gauge-fill.loss{ background: var(--loss-red); }
+
+  .mini-stats{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .mini-stat{
+    background: var(--paper);
+    padding: 10px 12px;
+    border-radius: 3px;
+  }
+
+  .mini-stat .k{
+    font-size: 9.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color: var(--soil);
+    display:block;
+    margin-bottom: 3px;
+  }
+
+  .mini-stat .v{
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .footer-note{
+    text-align:center;
+    font-size: 10px;
+    color: var(--soil);
+    opacity: 0.7;
+    margin-top: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  ::selection{ background: var(--wheat); color: var(--milk); }
+
+  @media (prefers-reduced-motion: reduce){
+    .gauge-fill{ transition: none; }
+    .calc-btn{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="eyebrow">Dhaliwal Dairy Farms</div>
+  <h1>Dairy Profit &amp; Loss Calculator</h1>
+  <p>Fill in your daily and monthly numbers on the ledger. Your farm receipt updates instantly.</p>
+</div>
+
+<div class="layout">
+
+  <!-- LEDGER: INPUTS -->
+  <div class="ledger">
+    <h2 class="ledger-title">Monthly Ledger</h2>
+    <p class="ledger-sub">Enter your figures below</p>
+
+    <div class="section-label">Milk income</div>
+
+    <div class="field-row">
+      <label for="milkPrice">Milk price
+        <span class="hint">Selling price per liter</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="milkPrice" value="45" min="0" step="0.5">
+        <span class="unit">₹/L</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="milkPerDay">Milk produced
+        <span class="hint">Total across all animals, per day</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="milkPerDay" value="120" min="0" step="1">
+        <span class="unit">L/day</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="manureIncome">Manure / dung sale
+        <span class="hint">Extra income, if any</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="manureIncome" value="0" min="0" step="100">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="section-label">Herd</div>
+
+    <div class="field-row">
+      <label for="numAnimals">Number of animals
+        <span class="hint">Milking + dry animals</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="numAnimals" value="10" min="1" step="1">
+        <span class="unit">nos</span>
+      </div>
+    </div>
+
+    <div class="section-label">Feed &amp; fodder</div>
+
+    <div class="field-row">
+      <label for="feedPrice">Feed price
+        <span class="hint">Concentrate / cattle feed</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="feedPrice" value="28" min="0" step="0.5">
+        <span class="unit">₹/kg</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="feedPerAnimal">Feed quantity
+        <span class="hint">Per animal, per day</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="feedPerAnimal" value="4" min="0" step="0.5">
+        <span class="unit">kg/day</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="fodderPrice">Green fodder price
+        <span class="hint">Per kg</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="fodderPrice" value="3" min="0" step="0.5">
+        <span class="unit">₹/kg</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="fodderPerAnimal">Fodder quantity
+        <span class="hint">Per animal, per day</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="fodderPerAnimal" value="15" min="0" step="0.5">
+        <span class="unit">kg/day</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="supplements">Supplements / minerals
+        <span class="hint">Per animal, per month</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="supplements" value="200" min="0" step="10">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="section-label">Fixed &amp; running costs</div>
+
+    <div class="field-row">
+      <label for="rent">Rent
+        <span class="hint">Shed / land, per month</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="rent" value="5000" min="0" step="100">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="labor">Labor / wages
+        <span class="hint">Staff, milking help, etc.</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="labor" value="8000" min="0" step="100">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="electricity">Electricity &amp; water
+        <span class="hint">Shed, milking machine, etc.</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="electricity" value="1500" min="0" step="50">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="vet">Veterinary &amp; medicine
+        <span class="hint">Check-ups, treatment, vaccines</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="vet" value="1000" min="0" step="50">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <label for="misc">Transport &amp; misc
+        <span class="hint">Milk transport, repairs, other</span>
+      </label>
+      <div class="input-wrap">
+        <input type="number" id="misc" value="1000" min="0" step="50">
+        <span class="unit">₹/mo</span>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">Tally the books</button>
+  </div>
+
+  <!-- RECEIPT: OUTPUT -->
+  <div class="receipt-wrap">
+    <div class="receipt">
+      <div class="receipt-head">
+        <p class="farm-name">Farm Receipt</p>
+        <p class="farm-sub">Monthly Profit &amp; Loss</p>
+      </div>
+
+      <div class="receipt-line">
+        <span>Milk revenue</span>
+        <span class="amt" id="out-milkRevenue">₹0</span>
+      </div>
+      <div class="receipt-line">
+        <span>Other income (manure, etc.)</span>
+        <span class="amt" id="out-otherIncome">₹0</span>
+      </div>
+      <hr class="receipt-divider">
+      <div class="receipt-line receipt-subtotal">
+        <span>Total revenue</span>
+        <span class="amt" id="out-totalRevenue">₹0</span>
+      </div>
+
+      <hr class="receipt-divider solid">
+
+      <div class="receipt-line neg">
+        <span>Feed cost</span>
+        <span class="amt" id="out-feedCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Green fodder cost</span>
+        <span class="amt" id="out-fodderCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Supplements</span>
+        <span class="amt" id="out-supplementsCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Rent</span>
+        <span class="amt" id="out-rentCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Labor / wages</span>
+        <span class="amt" id="out-laborCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Electricity &amp; water</span>
+        <span class="amt" id="out-elecCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Veterinary &amp; medicine</span>
+        <span class="amt" id="out-vetCost">₹0</span>
+      </div>
+      <div class="receipt-line neg">
+        <span>Transport &amp; misc</span>
+        <span class="amt" id="out-miscCost">₹0</span>
+      </div>
+      <hr class="receipt-divider">
+      <div class="receipt-line receipt-subtotal">
+        <span>Total cost</span>
+        <span class="amt" id="out-totalCost">₹0</span>
+      </div>
+
+      <hr class="receipt-divider solid">
+
+      <div class="receipt-total" id="totalRow">
+        <span class="label" id="totalLabel">Net Profit</span>
+        <span class="value" id="out-net">₹0</span>
+      </div>
+
+      <div class="status-tag profit" id="statusTag">Profitable month</div>
+
+      <div class="gauge-row">
+        <div class="gauge-label">
+          <span>Profit margin</span>
+          <span id="out-marginPct">0%</span>
+        </div>
+        <div class="gauge-track">
+          <div class="gauge-fill" id="marginGauge" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <span class="k">Cost per liter</span>
+          <span class="v" id="out-costPerLiter">₹0</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Profit per liter</span>
+          <span class="v" id="out-profitPerLiter">₹0</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Profit / animal</span>
+          <span class="v" id="out-profitPerAnimal">₹0</span>
+        </div>
+        <div class="mini-stat">
+          <span class="k">Milk per month</span>
+          <span class="v" id="out-milkPerMonth">0 L</span>
+        </div>
+      </div>
+
+      <p class="footer-note">Based on a 30-day month · figures in ₹</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const DAYS = 30;
+
+  function num(id){
+    const v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function money(n){
+    const rounded = Math.round(n);
+    const sign = rounded < 0 ? '-' : '';
+    return sign + '₹' + Math.abs(rounded).toLocaleString('en-IN');
+  }
+
+  function calculate(){
+    const milkPrice = num('milkPrice');
+    const milkPerDay = num('milkPerDay');
+    const manureIncome = num('manureIncome');
+
+    const animals = Math.max(num('numAnimals'), 0);
+
+    const feedPrice = num('feedPrice');
+    const feedPerAnimal = num('feedPerAnimal');
+
+    const fodderPrice = num('fodderPrice');
+    const fodderPerAnimal = num('fodderPerAnimal');
+
+    const supplementsPerAnimal = num('supplements');
+
+    const rent = num('rent');
+    const labor = num('labor');
+    const electricity = num('electricity');
+    const vet = num('vet');
+    const misc = num('misc');
+
+    // Revenue
+    const milkPerMonth = milkPerDay * DAYS;
+    const milkRevenue = milkPerMonth * milkPrice;
+    const totalRevenue = milkRevenue + manureIncome;
+
+    // Costs
+    const feedCost = feedPerAnimal * animals * feedPrice * DAYS;
+    const fodderCost = fodderPerAnimal * animals * fodderPrice * DAYS;
+    const supplementsCost = supplementsPerAnimal * animals;
+    const totalCost = feedCost + fodderCost + supplementsCost + rent + labor + electricity + vet + misc;
+
+    // Net
+    const net = totalRevenue - totalCost;
+    const marginPct = totalRevenue > 0 ? (net / totalRevenue) * 100 : 0;
+    const costPerLiter = milkPerMonth > 0 ? totalCost / milkPerMonth : 0;
+    const profitPerLiter = milkPrice - costPerLiter;
+    const profitPerAnimal = animals > 0 ? net / animals : 0;
+
+    // Write to receipt
+    document.getElementById('out-milkRevenue').textContent = money(milkRevenue);
+    document.getElementById('out-otherIncome').textContent = money(manureIncome);
+    document.getElementById('out-totalRevenue').textContent = money(totalRevenue);
+
+    document.getElementById('out-feedCost').textContent = money(feedCost);
+    document.getElementById('out-fodderCost').textContent = money(fodderCost);
+    document.getElementById('out-supplementsCost').textContent = money(supplementsCost);
+    document.getElementById('out-rentCost').textContent = money(rent);
+    document.getElementById('out-laborCost').textContent = money(labor);
+    document.getElementById('out-elecCost').textContent = money(electricity);
+    document.getElementById('out-vetCost').textContent = money(vet);
+    document.getElementById('out-miscCost').textContent = money(misc);
+    document.getElementById('out-totalCost').textContent = money(totalCost);
+
+    document.getElementById('out-net').textContent = money(net);
+    document.getElementById('out-marginPct').textContent = marginPct.toFixed(1) + '%';
+    document.getElementById('out-costPerLiter').textContent = money(costPerLiter);
+    document.getElementById('out-profitPerLiter').textContent = money(profitPerLiter);
+    document.getElementById('out-profitPerAnimal').textContent = money(profitPerAnimal);
+    document.getElementById('out-milkPerMonth').textContent = milkPerMonth.toLocaleString('en-IN') + ' L';
+
+    const totalRow = document.getElementById('totalRow');
+    const totalLabel = document.getElementById('totalLabel');
+    const statusTag = document.getElementById('statusTag');
+    const gauge = document.getElementById('marginGauge');
+
+    const gaugeWidth = Math.min(Math.abs(marginPct), 100);
+    gauge.style.width = gaugeWidth + '%';
+
+    if(net >= 0){
+      totalRow.classList.add('profit');
+      totalRow.classList.remove('loss');
+      totalLabel.textContent = 'Net Profit';
+      statusTag.textContent = 'Profitable month';
+      statusTag.classList.add('profit');
+      statusTag.classList.remove('loss');
+      gauge.classList.remove('loss');
+    } else {
+      totalRow.classList.add('loss');
+      totalRow.classList.remove('profit');
+      totalLabel.textContent = 'Net Loss';
+      statusTag.textContent = 'Running at a loss';
+      statusTag.classList.add('loss');
+      statusTag.classList.remove('profit');
+      gauge.classList.add('loss');
+    }
+  }
+
+  // Recalculate on any input change, and once on load
+  document.querySelectorAll('input[type="number"]').forEach(el => {
+    el.addEventListener('input', calculate);
+  });
+  calculate();
+</script>
+
+</body>
+</html>

@@ -879,9 +879,45 @@
       }
     }
 
+    // Cache input values in localStorage so they persist between visits
+    const STORAGE_KEY = 'dairyCalcInputs';
+
+    function saveInputs() {
+      const data = {};
+      document.querySelectorAll('input[type="number"]').forEach(el => {
+        data[el.id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        /* ignore storage errors (e.g. private mode) */
+      }
+    }
+
+    function restoreInputs() {
+      let data;
+      try {
+        data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      } catch (e) {
+        return;
+      }
+      if (!data) return;
+      document.querySelectorAll('input[type="number"]').forEach(el => {
+        if (Object.prototype.hasOwnProperty.call(data, el.id)) {
+          el.value = data[el.id];
+        }
+      });
+    }
+
+    // Restore any cached values before the first calculation
+    restoreInputs();
+
     // Recalculate on any input change, and once on load
     document.querySelectorAll('input[type="number"]').forEach(el => {
-      el.addEventListener('input', calculate);
+      el.addEventListener('input', () => {
+        saveInputs();
+        calculate();
+      });
     });
     calculate();
 

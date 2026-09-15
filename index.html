@@ -3,599 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhaliwal Dairy Farms</title>
+    <title>Dhaliwal Dairy Farms — Pure Milk from Sri Muktsar Sahib, Punjab</title>
+    <meta name="description" content="A small family dairy in Sri Muktsar Sahib, Punjab. Fresh cow and buffalo milk, desi ghee and dahi — delivered to your home every morning.">
 
-<style>
-  *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+    <link rel="stylesheet" href="assets/css/style.css">
 
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-
-    font-family:Poppins,sans-serif;
-    color:#333;
-    background:#fff;
-    line-height:1.6;
-
-}
-
-.container{
-
-    width:min(1150px,90%);
-    margin:auto;
-
-}
-
-header{
-
-    position:fixed;
-    width:100%;
-    background:white;
-    box-shadow:0 3px 10px rgba(0,0,0,.08);
-    z-index:1000;
-
-}
-
-nav{
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    height:75px;
-
-}
-
-.logo{
-
-    font-weight:700;
-    font-size:22px;
-    color:#2E7D32;
-
-}
-
-nav ul{
-
-    display:flex;
-    gap:30px;
-    list-style:none;
-
-}
-
-nav a{
-
-    text-decoration:none;
-    color:#444;
-    font-weight:500;
-
-}
-
-nav a:hover{
-
-    color:#2E7D32;
-
-}
-
-#mobileBtn{
-
-    display:none;
-    background:none;
-    border:none;
-    font-size:28px;
-    cursor:pointer;
-
-}
-
-.hero{
-
-    height:100vh;
-
-    background:url("https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1800&q=80");
-
-    background-size:cover;
-    background-position:center;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    position:relative;
-
-}
-
-.overlay{
-
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.45);
-
-}
-
-.hero-content{
-
-    position:relative;
-    color:white;
-    text-align:center;
-    width:min(800px,90%);
-    animation:fade 1s;
-
-}
-
-.hero h1{
-
-    font-size:58px;
-    margin-bottom:20px;
-
-}
-
-.hero p{
-
-    font-size:20px;
-    margin-bottom:35px;
-
-}
-
-.hero-buttons{
-
-    display:flex;
-    justify-content:center;
-    gap:20px;
-
-}
-
-.btn{
-
-    padding:15px 35px;
-    border-radius:40px;
-    text-decoration:none;
-    transition:.3s;
-
-}
-
-.primary{
-
-    background:#43A047;
-    color:white;
-
-}
-
-.secondary{
-
-    border:2px solid white;
-    color:white;
-
-}
-
-.primary:hover{
-
-    background:#2E7D32;
-
-}
-
-.secondary:hover{
-
-    background:white;
-    color:#2E7D32;
-
-}
-
-.section{
-
-    padding:100px 0;
-
-}
-
-.section h2{
-
-    text-align:center;
-    font-size:38px;
-    margin-bottom:30px;
-    color:#2E7D32;
-
-}
-
-.center{
-
-    max-width:800px;
-    margin:auto;
-    text-align:center;
-
-}
-
-.light{
-
-    background:#F5F7F2;
-
-}
-
-.cards{
-
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
-
-}
-
-.card{
-
-    background:white;
-    padding:35px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-
-}
-
-.icon{
-
-    font-size:50px;
-    margin-bottom:15px;
-
-}
-
-.features{
-
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-    margin-top:40px;
-
-}
-
-.features div{
-
-    background:#F8F8F8;
-    padding:20px;
-    border-left:5px solid #43A047;
-    border-radius:8px;
-
-}
-
-.contact{
-
-    background:#2E7D32;
-    color:white;
-
-}
-
-.contact h2{
-
-    color:white;
-
-}
-
-.contact-grid{
-
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:60px;
-
-}
-
-form{
-
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-
-}
-
-input,
-textarea{
-
-    padding:15px;
-    border:none;
-    border-radius:8px;
-    font-family:inherit;
-
-}
-
-textarea{
-
-    min-height:160px;
-
-}
-
-button{
-
-    background:#FFC107;
-    border:none;
-    padding:16px;
-    border-radius:8px;
-    font-size:16px;
-    cursor:pointer;
-
-}
-
-footer{
-
-    text-align:center;
-    padding:25px;
-    background:#1B5E20;
-    color:white;
-
-}
-
-@keyframes fade{
-
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-
-    to{
-        opacity:1;
-        transform:none;
-    }
-
-}
-
-@media(max-width:768px){
-
-    #mobileBtn{
-
-        display:block;
-
-    }
-
-    nav ul{
-
-        position:absolute;
-        top:75px;
-        left:0;
-        width:100%;
-        display:none;
-        flex-direction:column;
-        background:white;
-        padding:20px;
-
-    }
-
-    nav ul.show{
-
-        display:flex;
-
-    }
-
-    .hero h1{
-
-        font-size:40px;
-
-    }
-
-    .hero-buttons{
-
-        flex-direction:column;
-
-    }
-
-    .contact-grid{
-
-        grid-template-columns:1fr;
-
-    }
-
-}
-
-.whatsapp-float{
-
-    position:fixed;
-    bottom:25px;
-    right:25px;
-
-    width:60px;
-    height:60px;
-
-    background:#25D366;
-    border-radius:50%;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    box-shadow:0 4px 12px rgba(0,0,0,0.3);
-
-    z-index:1000;
-
-    transition:transform 0.2s ease;
-
-}
-
-.whatsapp-float:hover{
-
-    transform:scale(1.1);
-
-}
-
-.whatsapp-float svg{
-
-    width:34px;
-    height:34px;
-    fill:white;
-
-}
-</style>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,600&family=Mukta+Mahee:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header>
+<div class="phulkari"></div>
 
+<header>
     <nav class="container">
 
-        <div class="logo">
-            🐄 Dhaliwal Dairy Farms
-        </div>
+        <a class="logo" href="index.html">
+            <span class="logo-mark" lang="pa">ਦ</span>
+            <span class="logo-name">Dhaliwal Dairy Farms</span>
+        </a>
 
         <ul id="menu">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Products</a></li>
+            <li><a href="#home" aria-current="page">Home</a></li>
+            <li><a href="story/index.html">Our Story</a></li>
+            <li><a href="#products">Products</a></li>
             <li><a href="#why">Why Us</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <button id="mobileBtn">
-            ☰
-        </button>
+        <button id="mobileBtn" aria-label="Menu">☰</button>
 
     </nav>
-
 </header>
 
 <section class="hero" id="home">
+    <div class="container hero-grid">
 
-    <div class="overlay"></div>
+        <div class="fade-in">
 
-    <div class="hero-content">
+            <span class="eyebrow">Sri Muktsar Sahib · Punjab</span>
 
-        <h1>Fresh Milk From Healthy Cows</h1>
+            <h1>Pure milk, straight from our farm.</h1>
 
-        <p>
-            Delivering pure, fresh and nutritious dairy products directly from
-            our farm in Muktsar, Punjab.
-        </p>
+            <p class="pa-tagline" lang="pa">ਸ਼ੁੱਧ ਦੁੱਧ, ਸਿੱਧਾ ਫਾਰਮ ਤੋਂ।</p>
 
-        <div class="hero-buttons">
+            <p class="hero-copy">
+                We are a small family dairy in Sri Muktsar Sahib. Our cows and
+                buffaloes are raised like family, milked at dawn, and their
+                milk reaches your home the same morning — nothing added,
+                nothing taken away.
+            </p>
 
-            <a href="#contact" class="btn primary">
-                Contact Us
-            </a>
+            <div class="hero-buttons">
+                <a href="https://wa.me/919878211181" class="btn primary" target="_blank" rel="noopener">Order on WhatsApp</a>
+                <a href="story/index.html" class="btn ghost">Read our story</a>
+            </div>
 
-            <a href="#about" class="btn secondary">
-                Learn More
-            </a>
+            <div class="stats">
+                <div class="stat">
+                    <b>Under 30</b>
+                    <span>animals, each known by name</span>
+                </div>
+                <div class="stat">
+                    <b>Twice daily</b>
+                    <span>milked at dawn and dusk</span>
+                </div>
+                <div class="stat">
+                    <b>Zero</b>
+                    <span>dilution or additives, ever</span>
+                </div>
+            </div>
 
         </div>
 
-    </div>
-
-</section>
-
-<section id="about" class="section">
-
-    <div class="container">
-
-        <h2>About Us</h2>
-
-        <p class="center">
-            Dhaliwal Dairy Farms is committed to producing high-quality,
-            hygienic and fresh dairy products while ensuring the best care
-            for our cattle. We believe healthy cows produce healthier milk,
-            and quality begins at the farm.
-        </p>
+        <div class="hero-photo fade-in">
+            <img
+                src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1000&q=80"
+                alt="Cattle grazing in open fields at Dhaliwal Dairy Farms"
+            >
+        </div>
 
     </div>
-
 </section>
 
-<section id="services" class="section light">
-
+<section id="products" class="section tinted">
     <div class="container">
 
-        <h2>Our Products</h2>
+        <div class="section-head">
+            <span class="eyebrow"><span lang="pa">ਸਾਡੇ ਉਤਪਾਦ</span> · What We Make</span>
+            <h2>Three things, done properly.</h2>
+            <p>
+                We would rather make a few things with care than many things
+                in a hurry. Everything comes from our own animals, our own
+                fodder, our own hands.
+            </p>
+        </div>
 
         <div class="cards">
 
             <div class="card">
-                <div class="icon">🥛</div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3h8M9 3v3l-3.5 5A6 6 0 0 0 5 14v4a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-4a6 6 0 0 0-.5-3L15 6V3"/>
+                    <path d="M5.5 13h13"/>
+                </svg>
+                <p class="pa-name" lang="pa">ਤਾਜ਼ਾ ਦੁੱਧ</p>
                 <h3>Fresh Milk</h3>
-                <p>Pure, fresh and naturally nutritious milk delivered daily.</p>
+                <p>Cow and buffalo milk, milked at dawn and at your door by
+                   morning. No packets, no mixing, no standing in cold storage.</p>
             </div>
 
             <div class="card">
-                <div class="icon">🧈</div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9h12M7 9l-1 9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3l-1-9"/>
+                    <path d="M9 9V7a3 3 0 0 1 6 0v2"/>
+                </svg>
+                <p class="pa-name" lang="pa">ਦੇਸੀ ਘਿਓ</p>
                 <h3>Desi Ghee</h3>
-                <p>Traditional ghee prepared using authentic methods.</p>
+                <p>Slow-made from cultured cream the way Punjabi households
+                   have always made it — golden, grainy and fragrant.</p>
             </div>
 
             <div class="card">
-                <div class="icon">🥣</div>
-                <h3>Curd</h3>
-                <p>Fresh homemade curd prepared from premium quality milk.</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12h16a8 8 0 0 1-16 0Z"/>
+                    <path d="M8 8c0-1.5 1-2 1-3M12 8c0-1.5 1-2 1-3M16 8c0-1.5 1-2 1-3"/>
+                </svg>
+                <p class="pa-name" lang="pa">ਦਹੀਂ</p>
+                <h3>Dahi</h3>
+                <p>Thick, home-set dahi from full-cream milk — set fresh
+                   every day in small batches.</p>
             </div>
 
         </div>
 
     </div>
-
 </section>
 
 <section id="why" class="section">
-
     <div class="container">
 
-        <h2>Why Choose Us?</h2>
+        <div class="section-head">
+            <span class="eyebrow"><span lang="pa">ਸਾਨੂੰ ਕਿਉਂ ਚੁਣੋ</span> · Why Us</span>
+            <h2>Small by choice. Honest by habit.</h2>
+        </div>
 
-        <div class="features">
+        <div class="why-grid">
 
-            <div>✅ Healthy & Well Cared Cattle</div>
-            <div>✅ Fresh Daily Production</div>
-            <div>✅ Hygienic Processing</div>
-            <div>✅ Quality Assurance</div>
-            <div>✅ Trusted Local Farm</div>
-            <div>✅ Pure & Natural Products</div>
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Animals come first</h3>
+                    <p>Well-fed, unstressed cows and buffaloes in open sheds,
+                       looked after by people who know each one by name.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Fodder from our own fields</h3>
+                    <p>Green fodder grown on our own land — we know exactly
+                       what our animals eat, so we know exactly what you drink.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Fresh means this morning</h3>
+                    <p>Milked at dawn, delivered by morning. Not processed,
+                       not stored, not shipped across the state.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Nothing added, ever</h3>
+                    <p>No dilution, no adulteration, no chemicals. Milk the
+                       way it comes from a healthy animal.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Your neighbourhood farm</h3>
+                    <p>We serve families around Sri Muktsar Sahib directly —
+                       no middlemen between our shed and your kitchen.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <span class="diamond"></span>
+                <div>
+                    <h3>Come and see</h3>
+                    <p>The farm is open to visitors. Meet the herd, watch the
+                       milking, and let the milk speak for itself.</p>
+                </div>
+            </div>
 
         </div>
 
     </div>
-
 </section>
 
 <section id="contact" class="section contact">
-
     <div class="container">
 
-        <h2>Contact Us</h2>
+        <span class="eyebrow"><span lang="pa">ਸੰਪਰਕ ਕਰੋ</span> · Contact</span>
+        <h2>Milk at your door tomorrow morning?</h2>
+        <p class="lede">
+            Call or message us on WhatsApp — that's how most of our
+            neighbours reach us. Or leave a note below and we'll get back
+            to you.
+        </p>
 
         <div class="contact-grid">
 
             <div>
-
-                <h3>Dhaliwal Dairy Farms</h3>
-
-                <p><strong>Phone:</strong> 98782-11181</p>
-
-                <p><strong>Email:</strong> Contact@DhaliwalDairyFarms.com</p>
-
-                <p>
-                    <strong>Address:</strong><br>
-                    Muktsar, Punjab<br>
-                    152026
-                </p>
-
+                <span class="contact-line">
+                    <small>Phone / WhatsApp</small>
+                    <a href="tel:+919878211181">98782-11181</a>
+                </span>
+                <span class="contact-line">
+                    <small>Email</small>
+                    <a href="mailto:contact@dhaliwaldairyfarms.com">contact@dhaliwaldairyfarms.com</a>
+                </span>
+                <span class="contact-line">
+                    <small>Farm</small>
+                    <a href="https://maps.google.com/?q=Dhaliwal+Dairy+Farms,+Sri+Muktsar+Sahib,+Punjab+152026" target="_blank" rel="noopener">Sri Muktsar Sahib, Punjab — 152026</a>
+                </span>
             </div>
 
-            <form>
-
-                <input type="text" placeholder="Your Name">
-
-                <input type="email" placeholder="Email">
-
-                <textarea placeholder="Message"></textarea>
-
-                <button type="submit">
-                    Send Message
-                </button>
-
+            <form id="contactForm">
+                <input type="text" id="cfName" placeholder="Your name" required>
+                <textarea id="cfMsg" placeholder="What would you like — milk, ghee, dahi?" required></textarea>
+                <button type="submit">Send on WhatsApp</button>
+                <p class="form-note">This opens WhatsApp with your message ready to send.</p>
             </form>
 
         </div>
 
     </div>
-
 </section>
 
+<div class="phulkari"></div>
+
 <footer>
-
-    © 2026 Dhaliwal Dairy Farms. All Rights Reserved.
-
+    <div class="container footer-inner">
+        <small>© 2026 Dhaliwal Dairy Farms · Sri Muktsar Sahib, Punjab · Site by <a href="https://msdhaliwal.com" target="_blank" rel="noopener">Manpreet Singh Dhaliwal</a></small>
+        <span class="footer-pa" lang="pa">ਪੰਜਾਬ ਦੀ ਮਿੱਟੀ ਤੋਂ, ਤੁਹਾਡੇ ਘਰ ਤੱਕ।</span>
+    </div>
 </footer>
 
 <a href="https://wa.me/919878211181" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -605,29 +265,22 @@ footer{
 </a>
 
 <script>
-  const mobileBtn = document.getElementById("mobileBtn");
+const mobileBtn = document.getElementById("mobileBtn");
 const menu = document.getElementById("menu");
 
-mobileBtn.addEventListener("click", () => {
-    menu.classList.toggle("show");
-});
+mobileBtn.addEventListener("click", () => menu.classList.toggle("show"));
 
 document.querySelectorAll("nav a").forEach(link => {
-
-    link.addEventListener("click", () => {
-        menu.classList.remove("show");
-    });
-
+    link.addEventListener("click", () => menu.classList.remove("show"));
 });
 
-document.querySelector("form").addEventListener("submit", function(e){
-
+document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
-
-    alert("Thank you! We will contact you shortly.");
-
+    const name = document.getElementById("cfName").value.trim();
+    const msg = document.getElementById("cfMsg").value.trim();
+    const text = encodeURIComponent(`Sat Sri Akal! I'm ${name}. ${msg}`);
+    window.open(`https://wa.me/919878211181?text=${text}`, "_blank", "noopener");
     this.reset();
-
 });
 </script>
 

@@ -1,26 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Page Not Found</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      margin: 0;
-      text-align: center;
-    }
-    h1 { font-size: 3rem; margin-bottom: 0.5rem; }
-    a { color: #0366d6; text-decoration: none; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Dhaliwal Dairy Farms</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,600&family=Mukta+Mahee:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --cream:#FBF7ED;
+            --line:#E6DCC2;
+            --ink:#2A241C;
+            --ink-soft:#6E6350;
+            --green:#2F5233;
+            --green-deep:#223D27;
+            --mustard:#C9920E;
+            --mustard-bright:#E3AF25;
+            --clay:#B0562E;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        body{
+            font-family:"Mukta Mahee",system-ui,sans-serif;
+            background:var(--cream);
+            color:var(--ink);
+            min-height:100svh;
+            display:flex;
+            flex-direction:column;
+            line-height:1.7;
+        }
+
+        .phulkari{
+            height:6px;
+            background:repeating-linear-gradient(
+                -45deg,
+                var(--green) 0 12px,
+                var(--mustard) 12px 24px,
+                var(--clay) 24px 36px
+            );
+        }
+
+        main{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:48px 20px;
+        }
+
+        .cow{
+            width:150px;
+            margin-bottom:8px;
+            animation:graze 4s ease-in-out infinite;
+        }
+
+        @keyframes graze{
+            0%,100%{transform:rotate(0)}
+            50%{transform:rotate(-3deg) translateY(3px)}
+        }
+
+        h1{
+            font-family:"Fraunces",Georgia,serif;
+            font-weight:600;
+            font-size:clamp(4.5rem,12vw,7rem);
+            line-height:1;
+            color:var(--green);
+            letter-spacing:-.02em;
+        }
+
+        .pa-line{
+            font-weight:600;
+            font-size:1.25rem;
+            color:var(--clay);
+            margin-top:10px;
+        }
+
+        .sub{
+            color:var(--ink-soft);
+            max-width:44ch;
+            margin-top:6px;
+        }
+
+        .fact-card{
+            margin-top:36px;
+            max-width:480px;
+            background:#FFFDF6;
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:26px 30px;
+        }
+
+        .fact-label{
+            font-size:12.5px;
+            font-weight:600;
+            letter-spacing:.16em;
+            text-transform:uppercase;
+            color:var(--mustard);
+            margin-bottom:8px;
+        }
+
+        #fact{
+            font-size:1.02rem;
+            color:var(--ink);
+        }
+
+        .actions{
+            display:flex;
+            gap:14px;
+            margin-top:30px;
+            flex-wrap:wrap;
+            justify-content:center;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:13px 28px;
+            border-radius:999px;
+            text-decoration:none;
+            font-family:inherit;
+            font-weight:600;
+            font-size:15.5px;
+            cursor:pointer;
+            transition:background .2s,border-color .2s,color .2s;
+        }
+
+        .btn.primary{
+            background:var(--green);
+            color:var(--cream);
+            border:none;
+        }
+
+        .btn.primary:hover{background:var(--green-deep)}
+
+        .btn.ghost{
+            background:none;
+            border:1.5px solid var(--line);
+            color:var(--ink);
+        }
+
+        .btn.ghost:hover{
+            border-color:var(--mustard);
+            color:var(--green);
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            color:var(--ink-soft);
+            font-size:14px;
+        }
+    </style>
 </head>
 <body>
-  <h1>404</h1>
-  <p>Sorry, this page doesn't exist.</p>
-  <a href="/">Go back home</a>
+
+<div class="phulkari"></div>
+
+<main>
+
+    <svg class="cow" viewBox="0 0 120 90" fill="none" stroke="#2F5233" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M30 42c-3-10 2-20 12-22 4-8 24-8 28 0 10 2 15 12 12 22"/>
+        <path d="M30 42h52v22a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8V42Z"/>
+        <path d="M42 72v9M70 72v9"/>
+        <circle cx="47" cy="34" r="1.6" fill="#2F5233"/>
+        <circle cx="65" cy="34" r="1.6" fill="#2F5233"/>
+        <path d="M44 52c4 6 20 6 24 0" stroke="#C9920E"/>
+        <path d="M49 58v2M63 58v2" stroke="#C9920E"/>
+        <path d="M28 24c-6-2-8-8-6-12 5 1 8 4 9 8M84 24c6-2 8-8 6-12-5 1-8 4-9 8"/>
+        <path d="M55 46c3 3 8 1 8-3M38 46c0 4 4 6 7 4" stroke-width="1.8" opacity=".45"/>
+    </svg>
+
+    <h1>404</h1>
+
+    <p class="pa-line" lang="pa">ਇਹ ਪੰਨਾ ਨਹੀਂ ਲੱਭਿਆ।</p>
+
+    <p class="sub">
+        Looks like this page wandered off with the herd. While we round it
+        up, here's something from the farm:
+    </p>
+
+    <div class="fact-card">
+        <p class="fact-label">Did you know? · <span lang="pa">ਕੀ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ?</span></p>
+        <p id="fact"></p>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn primary">Back to the farm</a>
+        <button type="button" class="btn ghost" id="moreFact">Another fact</button>
+        <button type="button" class="btn ghost" id="shareFact">Share this fact</button>
+        <button type="button" class="btn ghost" id="copyFact">Copy image</button>
+    </div>
+
+</main>
+
+<footer>© 2026 Dhaliwal Dairy Farms · Sri Muktsar Sahib, Punjab</footer>
+
+<script>
+const facts = [
+    "A cow's nose print is unique — just like a human fingerprint.",
+    "Cows can see almost all the way around themselves — nearly 360° — without turning their head.",
+    "A milking cow can drink over 100 litres of water a day — about a full bathtub.",
+    "It takes roughly 25–30 kg of milk to make just 1 kg of desi ghee. That's why real ghee is precious.",
+    "India produces more milk than any other country in the world — and Punjab is one of its dairy heartlands.",
+    "Buffalo milk has more fat than cow milk, which is why it sets thicker dahi and makes richer ghee.",
+    "Cows spend up to 8 hours a day chewing cud — around 40,000 jaw movements.",
+    "Cows form friendships. They have best friends in the herd and get stressed when separated.",
+    "Fresh milk is about 87% water — the rest is nature's mix of fat, protein, sugar and minerals.",
+    "A cow lies down and rests for 10–12 hours a day. A comfortable cow gives better milk.",
+    "Lassi — the original summer cooler — is Punjab's gift to the world.",
+    "Cows can recognise human faces and remember people who treat them well.",
+    "Cows have an excellent sense of smell and can pick up scents from several kilometres away.",
+    "Punjab has one of the highest per-person milk availabilities of any state in India."
+];
+
+const factEl = document.getElementById("fact");
+let last = -1;
+
+function showFact() {
+    let i;
+    do { i = Math.floor(Math.random() * facts.length); } while (i === last);
+    last = i;
+    factEl.textContent = facts[i];
+}
+
+showFact();
+document.getElementById("moreFact").addEventListener("click", showFact);
+
+/* Share the current fact as a square image with the DDF mark */
+
+function phulkariStrip(x, y, w, h) {
+    const cols = ["#2F5233", "#C9920E", "#B0562E"];
+    x.save();
+    x.beginPath();
+    x.rect(0, y, w, h);
+    x.clip();
+    let i = 0;
+    for (let px = -h - 24; px < w + h; px += 24, i++) {
+        x.fillStyle = cols[i % 3];
+        x.beginPath();
+        x.moveTo(px, y + h);
+        x.lineTo(px + h, y);
+        x.lineTo(px + h + 24, y);
+        x.lineTo(px + 24, y + h);
+        x.closePath();
+        x.fill();
+    }
+    x.restore();
+}
+
+function wrapLines(x, text, maxWidth) {
+    const words = text.split(" ");
+    const lines = [];
+    let line = "";
+    for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (x.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+        } else {
+            line = test;
+        }
+    }
+    if (line) lines.push(line);
+    return lines;
+}
+
+async function factImage() {
+    await document.fonts.ready;
+    const S = 1080;
+    const c = document.createElement("canvas");
+    c.width = S;
+    c.height = S;
+    const x = c.getContext("2d");
+
+    x.fillStyle = "#FBF7ED";
+    x.fillRect(0, 0, S, S);
+    phulkariStrip(x, 0, S, 18);
+    phulkariStrip(x, S - 18, S, 18);
+
+    const svgData = new XMLSerializer().serializeToString(document.querySelector(".cow"));
+    const cowImg = new Image();
+    await new Promise((res, rej) => {
+        cowImg.onload = res;
+        cowImg.onerror = rej;
+        cowImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgData);
+    });
+    x.drawImage(cowImg, S / 2 - 84, 96, 168, 126);
+
+    x.textAlign = "center";
+    x.fillStyle = "#C9920E";
+    x.font = "600 30px 'Mukta Mahee', sans-serif";
+    x.fillText("ਕੀ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ?  ·  DID YOU KNOW?", S / 2, 300);
+
+    x.fillStyle = "#2A241C";
+    x.font = "600 52px Fraunces, Georgia, serif";
+    const lines = wrapLines(x, factEl.textContent, S - 220);
+    const lh = 74;
+    let ty = 560 - ((lines.length - 1) * lh) / 2;
+    for (const l of lines) {
+        x.fillText(l, S / 2, ty);
+        ty += lh;
+    }
+
+    // DDF mark, bottom-right
+    const m = 88, sq = 60, by = S - m - sq;
+    x.textAlign = "left";
+    x.font = "600 34px Fraunces, Georgia, serif";
+    const name = "Dhaliwal Dairy Farms";
+    const nameW = x.measureText(name).width;
+    const bx = S - m - sq - 16 - nameW;
+    x.fillStyle = "#2F5233";
+    x.beginPath();
+    if (x.roundRect) x.roundRect(S - m - sq, by, sq, sq, 14);
+    else x.rect(S - m - sq, by, sq, sq);
+    x.fill();
+    x.fillStyle = "#FBF7ED";
+    x.textAlign = "center";
+    x.font = "600 34px 'Mukta Mahee', sans-serif";
+    x.fillText("ਦ", S - m - sq / 2, by + sq / 2 + 12);
+    x.fillStyle = "#2A241C";
+    x.textAlign = "left";
+    x.font = "600 34px Fraunces, Georgia, serif";
+    x.fillText(name, bx, by + sq / 2 + 12);
+
+    x.fillStyle = "#6E6350";
+    x.font = "400 26px 'Mukta Mahee', sans-serif";
+    x.fillText("dhaliwaldairyfarms.com", m, by + sq / 2 + 10);
+
+    return new Promise(res => c.toBlob(res, "image/png"));
+}
+
+document.getElementById("shareFact").addEventListener("click", async () => {
+    const btn = document.getElementById("shareFact");
+    btn.disabled = true;
+    try {
+        const blob = await factImage();
+        const file = new File([blob], "ddf-fact.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file] });
+                return;
+            } catch (e) {
+                if (e.name === "AbortError") return;
+            }
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ddf-fact.png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } finally {
+        btn.disabled = false;
+    }
+});
+
+document.getElementById("copyFact").addEventListener("click", async () => {
+    const btn = document.getElementById("copyFact");
+    btn.disabled = true;
+    try {
+        // Pass the promise so Safari keeps the user-gesture permission alive
+        await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": factImage() })
+        ]);
+        btn.textContent = "Copied!";
+    } catch (e) {
+        btn.textContent = "Couldn't copy";
+    }
+    setTimeout(() => {
+        btn.textContent = "Copy image";
+        btn.disabled = false;
+    }, 1600);
+});
+</script>
+
 </body>
 </html>

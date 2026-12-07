@@ -4,8 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#183c2b">
+  <meta name="theme-color" content="#f5f6ef">
+
   <title>Temporarily Closed | Dhaliwal Dairy Farms</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
@@ -18,6 +22,7 @@
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       background: #f5f6ef;
       color: #183c2b;
       font-family: 'DM Sans', sans-serif;
@@ -25,14 +30,16 @@
 
     main {
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 30px 20px;
+      padding: 40px 20px;
       position: relative;
       overflow: hidden;
     }
+
+    /* Decorative background circles */
 
     main::before,
     main::after {
@@ -41,6 +48,7 @@
       border-radius: 50%;
       background: #e8ecdf;
       z-index: 0;
+      pointer-events: none;
     }
 
     main::before {
@@ -57,10 +65,14 @@
       left: -120px;
     }
 
+    /* Main content */
+
     .content {
       position: relative;
       z-index: 1;
-      max-width: 600px;
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
     }
 
     .brand {
@@ -69,10 +81,14 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       margin-bottom: 65px;
+      color: #183c2b;
     }
 
+    /* Status badge */
+
     .status {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       background: #e8eddf;
       border: 1px solid #d6dfca;
       color: #65794d;
@@ -86,19 +102,21 @@
     }
 
     .status span {
-      display: inline-block;
       width: 8px;
       height: 8px;
       background: #a58b43;
       border-radius: 50%;
-      margin-right: 8px;
+      margin-right: 10px;
     }
+
+    /* Heading */
 
     h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(42px, 8vw, 68px);
       line-height: 1.15;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      color: #183c2b;
     }
 
     h1 em {
@@ -106,38 +124,72 @@
       font-style: normal;
     }
 
-    p {
+    /* Description */
+
+    .description {
       font-size: 15px;
       line-height: 1.8;
       color: #778273;
-      max-width: 430px;
-      margin: auto;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
+    /* Footer - normal document flow */
+
     footer {
-      position: absolute;
-      bottom: 25px;
-      left: 0;
-      right: 0;
+      margin-top: 34px;
       color: #929b8e;
       font-size: 12px;
-      z-index: 2;
+      line-height: 1.5;
+    }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 480px) {
+      main {
+        padding: 30px 22px;
+      }
+
+      .brand {
+        font-size: 12px;
+        letter-spacing: 2.5px;
+        margin-bottom: 50px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .description {
+        font-size: 14px;
+      }
+
+      footer {
+        margin-top: 30px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <main>
     <div class="content">
-      <div class="brand">Dhaliwal Dairy Farms</div>
 
-      <div class="status">
-        <span></span> Temporarily Closed
+      <div class="brand">
+        Dhaliwal Dairy Farms
       </div>
 
-      <h1>We Are <em>Closed.</em></h1>
+      <div class="status">
+        <span></span>
+        Temporarily Closed
+      </div>
 
-      <p>
+      <h1>
+        We Are <em>Closed.</em>
+      </h1>
+
+      <p class="description">
         Dhaliwal Dairy Farms is temporarily closed.
         Thank you for your understanding and continued support.
       </p>
@@ -145,6 +197,7 @@
       <footer>
         © <span id="year"></span> Dhaliwal Dairy Farms
       </footer>
+
     </div>
   </main>
 
@@ -152,5 +205,6 @@
     document.getElementById('year').textContent =
       new Date().getFullYear();
   </script>
+
 </body>
 </html>
